@@ -3,16 +3,21 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 from dotenv import load_dotenv
 
-# .env 파일 로드
 load_dotenv()
-
-DATABASE_URL = os.getenv("DATABASE_URL")
 
 def get_db_connection():
     try:
-        # DB 연결 (RealDictCursor를 쓰면 결과를 딕셔너리 형태로 깔끔하게 받아와)
-        conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
+        # URL 방식 대신 파라미터로 하나씩 꽂아주는 방식이야
+        conn = psycopg2.connect(
+            host="aws-1-ap-southeast-2.pooler.supabase.com",
+            port="6543",
+            database="postgres",
+            user="postgres.xpnularpbhjizfhoorlh", # 아이디
+            password="leejisung12!", # 여기에 직접 넣거나 os.getenv 쓰기
+            cursor_factory=RealDictCursor,
+            connect_timeout=10 # 10초 동안 응답 없으면 타임아웃
+        )
         return conn
     except Exception as e:
-        print(f"DB 연결 실패: {e}")
+        print(f"❌ DB 연결 실패 상세 정보: {e}")
         return None
